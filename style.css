@@ -1,0 +1,173 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  /*background colors */
+  --bgPrimary: #000000c0;
+  --bgSecondary: #161616;
+  --bgTertiory: #242424;
+  /*border colors */
+  --border-primary: #2d2d2d;
+  --border-secondary: #3f3f3f;
+  --border-select: #0c8ce8;
+  /*text colors */
+  --textPrimary: #fff;
+  --textSecondary: #838383;
+  /*spacings */
+  --space-xs: 0.25rem;
+  --sapce-s: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 3rem;
+  --space-xl: 4rem;
+  --space-2xl: 5rem;
+  --space-3xl: 6rem;
+  /*border radius */
+  --rounded-xs: 3px;
+  --rounded-s: 6px;
+  --rounded-lg: 12px;
+  --rounded-xl: 18px;
+  --rounded-2xl: 24px;
+}
+/*fontfamily */
+.monsterat {
+  font-family: "Montserrat", sans-serif;
+}
+body,
+html {
+  width: 100%;
+  cursor: url("https://img.icons8.com/?size=20&id=6KXtvOyWfBAs&format=png&color=ffffff")
+      0 0,
+    auto;
+  height: 100%;
+  background-color: var(--bgPrimary);
+  font-family: "Montserrat Alternates", sans-serif;
+}
+main {
+  width: 100%;
+  height: 100%;
+  color: var(--textSecondary);
+}
+main #board {
+  display: flex;
+  height: 100%;
+}
+main #board #sidebar {
+  width: 19%;
+  height: 100%;
+  background-color: var(--bgSecondary);
+  border: 1.3px solid var(--border-primary);
+  position: relative;
+  padding: var(--sapce-s);
+  z-index: 100000;
+  position: sticky;
+  top: 0;
+  left: 0;
+}
+#sidebar .maximize-btn {
+  position: absolute;
+  top: 50%;
+  right: -5%;
+  cursor: col-resize;
+}
+.icon {
+  font-size: 24px;
+}
+#sidebar .logo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--sapce-s);
+  border-bottom: 1px solid var(--border-secondary);
+}
+#sidebar .logo .sidebarcollapse {
+  padding: var(--sapce-s);
+}
+#sidebar .logo .sidebarcollapse:hover {
+  background-color: var(--border-primary);
+  border-radius: var(--rounded-lg);
+  cursor: pointer;
+}
+#sidebar .logo .logoRemix {
+  display: flex;
+  align-items: center;
+  gap: var(--sapce-xs);
+}
+#sidebar .logo .logoRemix p {
+  font-weight: 500;
+}
+#sidebar .layers {
+  padding-top: var(--sapce-s);
+  font-size: 1vw;
+  font-weight: 500;
+}
+.tooltip {
+  width: fit-content;
+  padding: var(--sapce-s);
+  background-color: var(--bgTertiory);
+  position: fixed;
+  font-size: 1.1vw;
+  opacity: 0;
+  border-radius: var(--rounded-s);
+  border: 1.2px solid var(--border-secondary);
+  z-index: 10000000000;
+}
+.toolbar {
+  width: 40vw;
+  height: 8vh;
+  position: fixed;
+  bottom: 2%;
+  left: 50%;
+  transform: translate(-50%, 0%);
+  border-radius: var(--rounded-lg);
+  border: 1px solid var(--border-secondary);
+  background-color: var(--bgSecondary);
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px,
+    rgba(0, 0, 0, 0.22) 0px 10px 10px;
+}
+/*canvas board */
+.canvasboard {
+  width: 81%;
+  height: 100%;
+  position: relative;
+}
+.rectangle {
+  position: absolute;
+  background-color: white;
+}
+.smallrect {
+  position: absolute;
+  width: 2vh;
+  height: 2vh;
+  border: 2px solid var(--border-select);
+  background-color: var(--textPrimary);
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--sapce-s);
+}
+.movetool {
+  width: 3vh;
+  height: 3vh;
+}
+.movetool img {
+  width: 100%;
+  height: 100%;
+  filter: invert(1);
+}
+.shapeTools,
+.cursorTools {
+  padding: var(--sapce-s);
+}
+.shapeTools i {
+  color: var(--textPrimary);
+}
+.shapeTools:hover,
+.cursorTools:hover {
+  background-color: var(--border-secondary);
+  cursor: pointer;
+  border-radius: var(--rounded-s);
+}
